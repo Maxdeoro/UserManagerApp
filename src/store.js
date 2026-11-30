@@ -1,4 +1,3 @@
-// const { createStore } = require("redux");
 import { createStore } from "redux";
 import { userListReducer } from "./features/usersList/userListSlice";
 
