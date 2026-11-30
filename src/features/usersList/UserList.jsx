@@ -1,10 +1,12 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteUser } from "./userListSlice";
 
 function UserList() {
 
   const users = useSelector((state) => state.users);
   const loading = useSelector((state) => state.loading);
   const error = useSelector((state) => state.error);
+  const dispatch = useDispatch();
 
   return (
     <div className="user-list">
@@ -24,7 +26,13 @@ function UserList() {
             <div className="btn-group">
               <button className="select-btn">Select</button>
 
-              <button className="delete-btn">Delete</button>
+              <button className="delete-btn"
+                      onClick={() => {
+                        dispatch(deleteUser(user.id));
+                      }}
+              >
+                Delete
+              </button>
             </div>
           </li>
         ))}
