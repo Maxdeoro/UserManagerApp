@@ -1,3 +1,5 @@
+const API = 'https://jsonplaceholder.typicode.com/users';
+
 const initialState = {
     users: [],
     loading: false,
@@ -16,10 +18,33 @@ export function userListReducer(state=initialState, action) {
             )};
         };
 
+        case 'userList/fetchData':
+            return {...state, loading: true, error: null};
+
+        case 'userList/fetchSuccess':
+            return {...state, loading: false, users: action.payload};
+
+        case 'userList/fetchError':
+            return {...state, loading: false, error: action.payload};
+
         default: {
             return state;
         };
     }
+};
+
+export function fetchData() {
+    return async function(dispatch) {
+        dispatch({type: 'userList/fetchData'});
+        try {
+            const res = await fetch(API);
+            // const res = await fetch('https://jsonplaceholder.typicode.com/users');
+            const data = await res.json();
+            dispatch({type: 'userList/fetchSuccess', payload: data});
+        } catch(error) {
+            dispatch({type: 'userList/fetchError', payload: error.message});
+        }
+    };
 };
 
 export function addUser(user) {

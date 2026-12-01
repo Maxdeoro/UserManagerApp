@@ -1,7 +1,8 @@
-import { createStore } from "redux";
+import { applyMiddleware, createStore } from "redux";
 import { userListReducer } from "./features/usersList/userListSlice";
+import { thunk } from "redux-thunk";
 
-const store = createStore(userListReducer);
+const store = createStore(userListReducer, applyMiddleware(thunk));
 
 export default store;
 
