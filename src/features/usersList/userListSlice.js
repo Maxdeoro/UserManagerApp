@@ -17,4 +17,5 @@ const userListSlice = createSlice({
 });
 
 export default userListSlice.reducer;
+export const {addUser} = userListSlice.actions;
 
