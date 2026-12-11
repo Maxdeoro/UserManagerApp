@@ -13,9 +13,13 @@ const userListSlice = createSlice({
         addUser(state,action) {
             state.users.push(action.payload);
         },
+        deleteUser(state,action) {
+            state.users = state.users.filter((user) => user.id !== action.payload);
+        }
     }
 });
 
 export default userListSlice.reducer;
-export const {addUser} = userListSlice.actions;
+export const {addUser,deleteUser} = userListSlice.actions;
+
 
